@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заявка №853933 — Кабинет покупателя</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%23161614'/%3E%3Cpath%20d='M10%2011h12M10%2016h12M10%2021h8'%20stroke='%23f6f6f4'%20stroke-width='2'%20stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+            <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+            <path d="M10 9H8"/>
+            <path d="M16 13H8"/>
+            <path d="M16 17H8"/>
+          </svg>
+        </span>
+        <div class="brand-copy">
+          <div class="brand-title">Кабинет покупателя</div>
+          <div class="brand-sub">Заявки и документы</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="topbar-meta">Учебные данные</span>
+        <button id="theme-toggle" type="button" class="btn btn-ghost btn-sm" aria-pressed="false">
+          Тёмная тема
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page">
+    <noscript>
+      <div class="alert-box alert-danger">
+        Для работы прототипа требуется включить JavaScript в браузере
+      </div>
+    </noscript>
+
+    <div id="boot-error" class="alert-box alert-danger" hidden></div>
+
+    <div id="app-shell" hidden>
+      <section class="demo-bar" aria-label="Демонстрация состояний заявки">
+        <div class="demo-bar-head">
+          <span class="demo-label">Демо-режим</span>
+          <span class="demo-hint">Переключение состояний заявки для проверки интерфейса</span>
+        </div>
+        <div id="demo-presets" class="demo-presets" role="group" aria-label="Состояния заявки"></div>
+        <div id="demo-notice" class="demo-notice" hidden>
+          <span id="demo-notice-text"></span>
+          <button id="reset-baseline-btn" type="button" class="link-btn">
+            Вернуть исходную заявку
+          </button>
+        </div>
+      </section>
+
+      <div id="data-warning" class="alert-box alert-warn" hidden></div>
+
+      <section class="card hero-card">
+        <div class="hero-top">
+          <div class="hero-heading">
+            <h1 id="order-title">Заявка №853933</h1>
+            <p id="order-subtitle" class="subtitle"></p>
+          </div>
+          <div id="status-badges" class="status-axes"></div>
+        </div>
+
+        <div id="action-banner" class="action-banner" aria-live="polite"></div>
+
+        <div class="stepper-wrap" aria-label="Этапы обработки заявки">
+          <ol id="stepper-list" class="stepper"></ol>
+        </div>
+      </section>
+
+      <section class="info-grid" aria-label="Сводка по заявке">
+        <article id="summary-card" class="card info-card"></article>
+        <article id="invoice-card" class="card info-card invoice-card"></article>
+        <article id="requisites-card" class="card info-card req-card"></article>
+      </section>
+
+      <section id="items-section" class="card items-card" aria-labelledby="items-heading">
+        <div class="items-head">
+          <div>
+            <h2 id="items-heading">Состав заявки</h2>
+            <p class="muted small">Сверху позиция из вашей заявки, ниже подобранный товар поставщика</p>
+          </div>
+          <div class="items-controls">
+            <div id="filter-tabs" class="filter-tabs" role="group" aria-label="Фильтр позиций"></div>
+            <label for="search-input" class="sr-only">Поиск по названию или артикулу</label>
+            <div class="search-wrap">
+              <svg class="icon search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input
+                id="search-input"
+                type="search"
+                class="search-input"
+                placeholder="Поиск: товар, артикул"
+                autocomplete="off"
+              >
+            </div>
+          </div>
+        </div>
+
+        <div id="items-table-wrap" class="table-wrap">
+          <table class="items-table">
+            <thead>
+              <tr>
+                <th class="col-num">№</th>
+                <th class="col-name">В заявке и предложение поставщика</th>
+                <th class="col-qty num">Кол-во</th>
+                <th class="col-price num">Цена</th>
+                <th class="col-total num">Сумма</th>
+                <th class="col-eta">Срок отгрузки</th>
+                <th class="col-status">Статус</th>
+              </tr>
+            </thead>
+            <tbody id="items-tbody"></tbody>
+          </table>
+        </div>
+
+        <div id="items-empty" class="empty-state" hidden>
+          <p>По выбранному фильтру позиций не найдено</p>
+          <button id="reset-filters-btn" type="button" class="btn btn-secondary btn-sm">
+            Сбросить фильтры
+          </button>
+        </div>
+
+        <div id="table-totals" class="table-totals" aria-live="polite"></div>
+      </section>
+
+      <footer class="page-footer">
+        Учебный прототип: реквизиты, цены и счёт вымышлены и не предназначены для оплаты
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    if (window.location.protocol === "file:") {
+      var box = document.getElementById("boot-error");
+      if (box) {
+        box.textContent =
+          "Страница открыта напрямую как файл (file://). Запустите локальный сервер в папке проекта: " +
+          "python -m http.server 8000 --bind 127.0.0.1 — и откройте http://127.0.0.1:8000";
+        box.hidden = false;
+      }
+    }
+  </script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
